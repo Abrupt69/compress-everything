@@ -56,9 +56,13 @@ pwsh -File creer-icone.ps1 [-Apercu apercu.png]                       # redessin
 - La fenêtre reprend tels quels les styles du « panneau avant » de Download Everything.
 - ffmpeg 8 redresse seul les photos d'après l'EXIF : ne pas ajouter de rotation (le test `Photo_de_travers_est_redressee` le surveille).
 
+## Licence
+
+Le code de Compress Everything est sous **licence MIT** (voir `LICENSE`), libre et open source.
+
 ## Licences des outils embarqués
 
 ffmpeg (LGPL/GPL selon la compilation, celle de Download Everything), Ghostscript 10.08 (**AGPL**, Artifex) et 7-Zip 26
 (LGPL, avec la restriction unRAR : ne pas s'en servir pour recréer l'algorithme RAR, ce que l'appli ne fait pas).
-Leurs textes de licence voyagent dans l'exe. Pour l'usage de Dorian, rien à faire. Si l'appli est un jour diffusée ou vendue,
-il faudra fournir avec elle le code source de Ghostscript (ou acheter une licence commerciale à Artifex).
+Leurs textes de licence voyagent dans l'exe. Ils ne sont pas dans ce dépôt : ils sont pris sur le poste au moment de compiler. Qui diffuse l'exe compilé diffuse aussi
+Ghostscript, et doit donc indiquer où trouver son code source (https://github.com/ArtifexSoftware/ghostpdl).
