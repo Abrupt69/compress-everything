@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CompressEverything</RootNamespace>
+    <AssemblyName>CompressEverything</AssemblyName>
+    <Version>1.1.0</Version>
+    <Product>Compress Everything</Product>
+    <AssemblyTitle>Compress Everything</AssemblyTitle>
+    <Description>Compresse vidéos, sons, photos, PDF, documents Office et le reste</Description>
+    <Authors>Dorian BOYER</Authors>
+    <Copyright>© Dorian BOYER</Copyright>
+    <ApplicationIcon>icone.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- Un seul fichier .exe autonome, comme Download Everything : .NET, ffmpeg et Ghostscript voyagent dedans. -->
+  <PropertyGroup>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="icone.ico" />
+    <ProjectReference Include="Charge\Charge.csproj" />
+    <Compile Remove="Charge\**;tests\**;publication\**" />
+    <EmbeddedResource Remove="Charge\**;tests\**" />
+    <None Remove="Charge\**;tests\**;publication\**" />
+    <Page Remove="Charge\**;tests\**" />
+  </ItemGroup>
+
+</Project>

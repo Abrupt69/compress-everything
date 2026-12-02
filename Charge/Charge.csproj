@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Assemblage sans code. Il transporte ffmpeg (et ses bibliothèques), Ghostscript et 7-Zip en ressources.
+       L'interface ne le charge que si un outil manque sur le poste, pour le déposer dans le profil, une fois.
+       ffmpeg est pris là où Download Everything a déposé le sien, Ghostscript dans son installation.
+       Autres emplacements : dotnet publish -p:DossierFfmpeg="..." -p:DossierGhostscript="..." -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>CompressEverything.Charge</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <DossierFfmpeg Condition="'$(DossierFfmpeg)' == ''">$(LOCALAPPDATA)\Download Everything</DossierFfmpeg>
+    <Dossier7z Condition="'$(Dossier7z)' == ''">$(ProgramW6432)\7-Zip</Dossier7z>
+    <DossierGhostscript Condition="'$(DossierGhostscript)' == ''">$(ProgramW6432)\gs\gs10.08.0</DossierGhostscript>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(DossierFfmpeg)\ffmpeg.ex*;$(DossierFfmpeg)\*.dll;$(DossierFfmpeg)\LICENCE-ffmpeg.tx*"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="$(DossierGhostscript)\bin\gswin64c.ex*;$(DossierGhostscript)\bin\gsdll64.dl*"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="$(DossierGhostscript)\doc\COPYIN*" LogicalName="LICENCE-ghostscript.txt" WithCulture="false" />
+    <EmbeddedResource Include="$(Dossier7z)\7z.ex*;$(Dossier7z)\7z.dl*" LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="$(Dossier7z)\License.tx*" LogicalName="LICENCE-7zip.txt" WithCulture="false" />
+  </ItemGroup>
+
+</Project>
