@@ -8,6 +8,9 @@ Un seul `.exe` (Windows 10 et 11), sans installation : .NET, ffmpeg, Ghostscript
 
 ## S'en servir
 
+**Télécharger l'exe** : page [Releases](https://github.com/Abrupt69/compress-everything/releases/latest), fichier
+`CompressEverything.exe`. On le lance, c'est tout (rien à installer, rien à compiler).
+
 1. Glisser des fichiers ou des dossiers (sous-dossiers compris) sur la fenêtre, ou directement sur l'icône de l'exe.
 2. Choisir le **niveau** (Léger, Équilibré, Fort), la **taille** des images (Origine, Grande, Moyenne)
    et quoi faire des **originaux** :
