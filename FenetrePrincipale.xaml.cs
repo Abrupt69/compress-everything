@@ -20,6 +20,7 @@ public partial class FenetrePrincipale : Window
     public FenetrePrincipale()
     {
         InitializeComponent();
+        LogoPlaque.Source = Logo.Charger("icone.ico", 24);
         Liste.ItemsSource = _elements;
         _elements.CollectionChanged += (_, _) => Rafraichir();
 

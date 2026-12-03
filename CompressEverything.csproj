@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>CompressEverything</RootNamespace>
     <AssemblyName>CompressEverything</AssemblyName>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>Compress Everything</Product>
     <AssemblyTitle>Compress Everything</AssemblyTitle>
     <Description>Compresse vidéos, sons, photos, PDF, documents Office et le reste</Description>
